@@ -1,0 +1,221 @@
+/* 90 Miles Closer: linocut print direction.
+   Black ink on warm paper, two spot colors used sparingly. */
+
+:root {
+  --ink: #141210;
+  --paper: #f4ecdc;
+  --paper-deep: #eadfc8;
+  --hibiscus: #e2525c;
+  --marigold: #f0b92e;
+
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+
+  --measure: 38rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --rule: 3px solid var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Paper grain: a faint noise texture, so the page reads as print, not flat UI. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family: var(--body);
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .5rem 1rem;
+}
+.skip:focus { left: 0; }
+
+:focus-visible { outline: 3px solid var(--hibiscus); outline-offset: 3px; }
+
+/* ---------- Type ---------- */
+
+h1, h2, .eyebrow, .wordmark, .button, nav a, footer {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: clamp(2.8rem, 1.6rem + 5.5vw, 6rem);
+  line-height: 0.95;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem);
+  line-height: 1;
+  margin: 0 0 1.25rem;
+}
+
+.accent { color: var(--hibiscus); }
+
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem var(--gutter);
+  border-bottom: var(--rule);
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.1rem 0.55rem;
+  line-height: 1.2;
+}
+.wordmark.small { font-size: 1.1rem; }
+
+nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+nav a {
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover { border-bottom-color: var(--ink); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.1fr 1fr; }
+}
+
+.lede { max-width: 30rem; margin: 0 0 2rem; text-wrap: balance; }
+
+.hero-art {
+  margin: 0;
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  max-width: 32rem;
+  justify-self: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.85rem 1.6rem;
+  border: 3px solid var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.button:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--hibiscus);
+}
+.button-invert {
+  background: var(--paper);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Verse band ---------- */
+
+.verse {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+
+.verse blockquote {
+  max-width: var(--measure);
+  margin: 0 auto;
+  font-style: italic;
+  font-size: 1.15em;
+}
+.verse blockquote p { margin: 0 0 1rem; opacity: 0.85; }
+
+.verse-turn {
+  font-family: var(--display);
+  font-style: normal;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  opacity: 1 !important;
+  margin-top: 1.75rem !important;
+}
+.sin { color: var(--marigold); }
+
+.verse footer {
+  font-style: normal;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  color: var(--marigold);
+}
+.trans { opacity: 0.7; }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5.5rem) var(--gutter);
+}
+
+/* ---------- Footer ---------- */
+
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter);
+  border-top: var(--rule);
+  background: var(--paper-deep);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+}
+.colophon p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
