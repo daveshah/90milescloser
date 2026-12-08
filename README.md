@@ -15,6 +15,20 @@ assets/favicon.svg
 python3 -m http.server 8790   # then open http://localhost:8790
 ```
 
+## Link preview image
+
+`assets/og-image.jpg` (1200×630) is the image that Messages, Slack, and social apps show when someone shares the link.
+Its source is `tools/og-card.html`. After changing the headline or art, regenerate it:
+
+```sh
+python3 -m http.server 8790 &
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --window-size=1200,630 --virtual-time-budget=5000 \
+  --screenshot=/tmp/og.png http://localhost:8790/tools/og-card.html
+sips -s format jpeg -s formatOptions 88 /tmp/og.png --out assets/og-image.jpg
+kill %1
+```
+
 ## Design direction
 
 Linocut / woodcut print: black ink on warm paper, with hibiscus pink and marigold as spot colors, used sparingly.

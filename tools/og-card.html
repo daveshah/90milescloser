@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Source for assets/og-image.png, the link-preview image (1200x630).
+     Regenerate: see README, "Link preview image". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .card {
+    box-sizing: border-box;
+    width: 1200px; height: 630px;
+    display: grid;
+    grid-template-columns: 1fr 470px;
+    gap: 56px;
+    align-items: center;
+    padding: 56px 64px;
+    border: 14px solid var(--ink);
+  }
+  .card .wordmark { font-size: 2.1rem; display: inline-block; margin-bottom: 2.2rem; }
+  .card h1 { font-size: 6.4rem; margin: 0 0 1.6rem; }
+  .card .eyebrow { font-size: 1.35rem; margin: 0; }
+  .card .art {
+    height: 500px; overflow: hidden;
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .card .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <span class="wordmark">90MC</span>
+      <h1>Ninety miles.<br><span class="accent">One Gospel.</span></h1>
+      <p class="eyebrow">90milescloser.org</p>
+    </div>
+    <div class="art"><img src="../assets/hero-straits.svg" alt=""></div>
+  </div>
+</body>
+</html>
