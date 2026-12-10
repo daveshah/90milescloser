@@ -213,6 +213,8 @@ nav a:hover { border-bottom-color: var(--ink); }
 .give-steps { margin: 0 0 1.25rem; padding-left: 1.4rem; }
 .give-steps li { margin-bottom: 0.4rem; }
 .give-steps li::marker { font-family: var(--display); font-weight: 700; color: var(--hibiscus); }
+.give-note { font-size: 0.9em; font-style: italic; opacity: 0.8; }
+
 .give-tag {
   display: inline-block;
   font-family: var(--display);

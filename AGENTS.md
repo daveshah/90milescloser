@@ -34,4 +34,4 @@ CNAME                   custom domain for GitHub Pages; do not delete
 
 ## Give section
 
-`#give` gives two ways to send: the Zelle tag `90milescloser` (for bank apps that cannot scan or upload a code), and the organization's Zelle QR code (`assets/zelle-qr.png`), cropped from the bank-issued QR card. Both must point to the same recipient. If one changes, change the other. If the bank issues a new code, replace the image and make sure the new one still scans before you push. Do not hand-edit the QR image or regenerate it from a decoded payload.
+`#give` gives two ways to send: the Zelle tag `@90milescloser` (for bank apps that cannot scan or upload a code), and the organization's Zelle QR code (`assets/zelle-qr.png`), cropped from the bank-issued QR card. Both must point to the same recipient. If one changes, change the other. If the bank issues a new code, replace the image and make sure the new one still scans before you push. Do not hand-edit the QR image or regenerate it from a decoded payload.
