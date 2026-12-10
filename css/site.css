@@ -213,7 +213,22 @@ nav a:hover { border-bottom-color: var(--ink); }
 .give-steps { margin: 0 0 1.25rem; padding-left: 1.4rem; }
 .give-steps li { margin-bottom: 0.4rem; }
 .give-steps li::marker { font-family: var(--display); font-weight: 700; color: var(--hibiscus); }
-.give-note { font-size: 0.9em; font-style: italic; opacity: 0.8; }
+.give-tag {
+  display: inline-block;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  border: 3px solid var(--ink);
+  padding: 0.5rem 0.9rem;
+}
+.give-tag strong {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
 
 .give-qr {
   margin: 0;
